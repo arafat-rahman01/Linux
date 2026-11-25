@@ -1,6 +1,5 @@
-read name
-read age
-curr_year=$(date +%Y)
-birth_year=$((curr_year - age))
-
-echo "Name: $name, Age: $age, Birth Year: $birth_year"
+c=1
+while [ $c -eq 10 ]; do
+    echo "$c"
+    c=$((c+1))
+done
