@@ -1,19 +1,20 @@
 //4.3 Program 3: Running a New Program using exec()
-#include <bits/stdc++.h>
+#include <stdio.h>
+#include <stdlib.h>
 #include <unistd.h>
 #include <sys/wait.h>
-using namespace std;
 int main() {
     pid_t pid = fork();
+ 
     if (pid == 0) {
-        cout << "CHILD : running 'ls -l' using exec" << endl;
-        execlp("ls", "ls", "-l", NULL);
+        printf("CHILD : running 'ls -l' using exec\n");
+        execlp("ls", "ls", "-l", NULL);   
         perror("exec failed");
         exit(1);
     }
-    else if (pid > 0) {
+    else {
         wait(NULL);
-        cout << "PARENT: child has finished" << endl;
+        printf("PARENT: child has finished\n");
     }
     return 0;
 }
