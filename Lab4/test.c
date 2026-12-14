@@ -1,16 +1,17 @@
 #include<stdio.h>
 #include<pthread.h>
-
-void *hello(void *arg){
-    printf("new thread id = %lu\n",(unsigned long)pthread_self());
-    return NULL;
+int sum=0;
+void *runner(void *p){
+    int n=*(int *)p;
+    for(int i=1;i<=n;i++)sum+=i;
+    pthread_exit(0);
 }
-
 int main(){
     pthread_t tid;
-    printf("MAIN: creating a thrad\n");
-    pthread_create(&tid,NULL,hello,NULL);
+    int n;
+    scanf("%d",&n);
+    pthread_create(&tid,NULL,runner,&n);
     pthread_join(tid,NULL);
-    printf("MAIN: thread has finished\n");
+    printf("%d",sum);
     return 0;
 }
