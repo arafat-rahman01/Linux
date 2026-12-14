@@ -1,17 +1,20 @@
 #include<stdio.h>
 #include<pthread.h>
-int sum=0;
-void *runner(void *p){
-    int n=*(int *)p;
-    for(int i=1;i<=n;i++)sum+=i;
-    pthread_exit(0);
+
+void *w(void *a){
+    int id=*(int *)a;
+    printf("Thread %d: Hello!\n", id);
+    return NULL;
 }
+
 int main(){
-    pthread_t tid;
-    int n;
-    scanf("%d",&n);
-    pthread_create(&tid,NULL,runner,&n);
-    pthread_join(tid,NULL);
-    printf("%d",sum);
-    return 0;
+    pthread_t tid[3];
+    int id[3]={1,2,3};
+    for(int i=0;i<3;i++){
+        pthread_create(&tid[i],NULL,w,&id[i]);
+    }
+    for(int i=0;i<3;i++){
+        pthread_join(tid[i],NULL);
+    }
+    
 }
