@@ -1,20 +1,23 @@
 #include<stdio.h>
+#include<stdlib.h>
 #include<pthread.h>
 
-void *w(void *a){
-    int id=*(int *)a;
-    printf("Thread %d: Hello!\n", id);
-    return NULL;
+void *fact(void *a){
+    int n=*(int *)a;
+    long *res=malloc(sizeof(long));
+    *res=1;
+    for(int i=2;i<=n;i++){
+        *res *=i;
+    }
+    pthread_exit(res);
 }
 
 int main(){
-    pthread_t tid[3];
-    int id[3]={1,2,3};
-    for(int i=0;i<3;i++){
-        pthread_create(&tid[i],NULL,w,&id[i]);
-    }
-    for(int i=0;i<3;i++){
-        pthread_join(tid[i],NULL);
-    }
-    
+    pthread_t tid;
+    int n=5;
+    long *res;
+    pthread_create(&tid,NULL,factorial,&n);
+    pthread_join(tid,(void **)&res);
+    printf("Factorial = %d",*res);
+    free(res);
 }
